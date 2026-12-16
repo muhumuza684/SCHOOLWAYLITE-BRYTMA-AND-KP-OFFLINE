@@ -3,7 +3,7 @@ name: Build and release
 on:
   push:
     tags: ['v*']          # git tag v0.1.0 && git push origin v0.1.0
-  workflow_dispatch:       # or run by hand from the Actions tab
+  workflow_dispatch:       # or run by hand from the Actions tab (builds only, does not publish)
 
 permissions:
   contents: write          # lets the workflow create the GitHub Release
@@ -29,10 +29,33 @@ jobs:
             echo "Tag ${GITHUB_REF_NAME} does not match package.json ($PKG)"; exit 1
           fi
 
-      - name: Build installer and publish to GitHub Releases
+      - name: Build installer and publish to GitHub Releases (tag push)
+        if: startsWith(github.ref, 'refs/tags/v')
         run: npx electron-builder --win --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Optional, removes the Windows SmartScreen warning once you own a code-signing certificate:
-          # CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
-          # CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_PASSWORD }}
+
+      - name: Build installer only (manual run)
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        run: npx electron-builder --win --publish never
+
+      # Always keep a copy on the run page too (Actions > the run > Artifacts). Needs a GitHub login to download.
+      - name: Save installer as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Schoolway-Windows
+          path: |
+            release/*.exe
+            release/latest.yml
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Make sure the release is public and list its files
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false || true
+          echo "---- Files on release $GITHUB_REF_NAME ----"
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft,assets --jq '"draft: \(.isDraft)", (.assets[] | "\(.name)  \(.size) bytes")'

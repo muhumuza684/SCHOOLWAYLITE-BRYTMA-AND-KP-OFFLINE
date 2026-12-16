@@ -1,3 +1,8 @@
+<p align="center"><img src="docs/icon.png" width="120" alt="Schoolway icon"></p>
+<h1 align="center">Schoolway</h1>
+<p align="center">School fees, marks, report cards and records. Works offline. Backs itself up.</p>
+<p align="center"><a href="https://muhumuza684.github.io/SCHOOLWAYLITE-BRYTMA-AND-KP-OFFLINE/"><b>Download for Windows</b></a></p>
+
 # Schoolway Desktop
 
 Electron desktop version of the Schoolway Admin Portal.

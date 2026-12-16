@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schoolway – school fees, marks and records that work offline</title>
+<meta name="description" content="Schoolway is a free Windows desktop app for school fees, marks, report cards and records. It works without internet and backs itself up.">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="Schoolway for Windows">
+<meta property="og:description" content="School fees, marks, report cards and records. Works offline. Backs itself up.">
+<meta property="og:image" content="icon.png">
+<style>
+:root{
+  --bg:#f5f7fd;--card:#ffffff;--ink:#14173a;--mut:#5b6283;--line:#e3e7f5;
+  --navy:#1a3a8a;--blue:#3aa8f5;--purple:#a23df0;--red:#e11d2e;
+  --grad:linear-gradient(135deg,var(--blue),var(--purple));
+  --shadow:0 10px 30px rgba(26,58,138,.12);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0d1020;--card:#161a32;--ink:#eef0ff;--mut:#9aa2c8;--line:#262b4d;--shadow:0 10px 30px rgba(0,0,0,.4);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px}
+nav a.gh{font-size:14px;color:var(--mut);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+nav a.gh:hover{color:var(--ink)}
+.hero{position:relative;text-align:center;padding:48px 0 56px}
+.hero::before{content:"";position:absolute;inset:-40px 0 auto 0;height:420px;z-index:-1;
+  background:radial-gradient(60% 70% at 50% 0%,rgba(58,168,245,.28),transparent 70%),radial-gradient(40% 50% at 70% 10%,rgba(162,61,240,.22),transparent 70%)}
+.hero .icon{width:128px;height:128px;border-radius:30px;box-shadow:var(--shadow);border:1px solid var(--line)}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:22px 0 10px;letter-spacing:-.02em}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:620px;margin:0 auto;color:var(--mut);font-size:clamp(17px,2.4vw,20px)}
+.cta{margin:30px 0 10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;border:1px solid transparent;min-height:48px}
+.btn.main{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(162,61,240,.35)}
+.btn.main:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.alt{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn.alt:hover{border-color:var(--purple)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.meta{color:var(--mut);font-size:14px;min-height:22px}
+section{padding:44px 0}
+h2{font-size:clamp(26px,4vw,34px);margin:0 0 8px;letter-spacing:-.01em;text-align:center}
+.sub{text-align:center;color:var(--mut);margin:0 auto 30px;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:22px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 22px 70px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:36px;height:36px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center}
+.step h3{margin:0 0 4px;font-size:17px}.step p{margin:0;color:var(--mut);font-size:15px}
+.note{margin:22px auto 0;max-width:760px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:14px 18px;color:var(--mut);font-size:15px}
+.note b{color:var(--ink)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px auto;max-width:760px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--mut);margin:10px 0 0}
+code{background:rgba(127,127,160,.15);padding:2px 6px;border-radius:6px;font-size:.92em;word-break:break-all}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:28px 0 40px;text-align:center;color:var(--mut);font-size:14px}
+footer a{color:var(--ink)}
+@media (max-width:520px){.btn{width:100%;justify-content:center}.hero{padding-top:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#top"><img src="icon.png" alt="" width="36" height="36"> Schoolway</a>
+    <a class="gh" id="repoLink" href="#">View on GitHub</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <img class="icon" src="icon.png" alt="Schoolway app icon" width="128" height="128">
+    <h1><span>Schoolway</span></h1>
+    <p class="lead">School fees, marks, report cards and records in one desktop app. Works without internet and backs itself up.</p>
+    <div class="cta">
+      <a class="btn main" id="dl" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2zM5 19h14v2H5z"/></svg>
+        <span id="dlText">Download for Windows</span>
+      </a>
+      <a class="btn alt" id="dlPortable" href="#" hidden>Portable version</a>
+    </div>
+    <div class="meta" id="meta">Windows 10 or 11, 64-bit</div>
+  </header>
+
+  <section id="features">
+    <h2>Everything a school office needs</h2>
+    <p class="sub">Built in Uganda for real school days: slow internet, power cuts and busy front desks.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">💵</div><h3>Fees and receipts</h3><p>Record payments, print receipts and see balances at a glance.</p></div>
+      <div class="card"><div class="ic">📝</div><h3>Marks and report cards</h3><p>Enter marks by class and subject, then produce report cards.</p></div>
+      <div class="card"><div class="ic">🎓</div><h3>Pupils and records</h3><p>Keep pupils, classes, staff and parents in one organised place.</p></div>
+      <div class="card"><div class="ic">📴</div><h3>Works offline</h3><p>No internet needed. Your data stays on your own computer.</p></div>
+      <div class="card"><div class="ic">🛡️</div><h3>Automatic backups</h3><p>Backed up every day to <code>Documents\Schoolway Backups</code>, with an optional second copy on a flash disk.</p></div>
+      <div class="card"><div class="ic">🔄</div><h3>Updates itself</h3><p>When a new version is released, the app updates when you open it.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install in three steps</h2>
+    <p class="sub">It takes about a minute.</p>
+    <div class="steps">
+      <div class="step"><h3>Download</h3><p>Press the Download button at the top of this page.</p></div>
+      <div class="step"><h3>Run the installer</h3><p>Open <code>Schoolway-Setup.exe</code> and follow the screens. Pick a folder if you like.</p></div>
+      <div class="step"><h3>Open Schoolway</h3><p>Use the Schoolway icon on your Desktop or in the Start menu.</p></div>
+    </div>
+    <div class="note"><b>Windows says "Windows protected your PC"?</b> That is normal for a new app that is not yet code-signed. Click <b>More info</b>, then <b>Run anyway</b>.</div>
+  </section>
+
+  <section id="faq">
+    <h2>Good to know</h2>
+    <details><summary>Where is my data kept?</summary><p>On your computer, in a protected folder that is separate from the program. Deleting or reinstalling Schoolway does not delete it. In the app, open the Schoolway menu and click <b>Where is my data?</b> to see the exact folders.</p></details>
+    <details><summary>How do backups work?</summary><p>Schoolway backs up automatically when it opens, while you work, and when you close it. Use <b>Also back up to another drive / flash disk</b> in the Schoolway menu to keep a second copy away from the computer.</p></details>
+    <details><summary>Can several computers share the same data?</summary><p>Not yet. Each computer keeps its own data. Shared data between computers is planned for a later version.</p></details>
+    <details><summary>Do I need a portable version?</summary><p>The portable file runs without installing, for example from a flash disk. For daily use, the installer is better because it adds shortcuts and keeps itself up to date.</p></details>
+  </section>
+
+  <footer>
+    <div>Built in Uganda by <b>Bright Ma and Peter K</b></div>
+    <div>Contact developers:
+      <a href="mailto:muhumuzabright26@gmail.com?subject=Schoolway%20support">muhumuzabright26@gmail.com</a> &middot;
+      <a href="mailto:peterkirabira209@gmail.com?subject=Schoolway%20support">peterkirabira209@gmail.com</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var OWNER='muhumuza684', REPO='SCHOOLWAYLITE-BRYTMA-AND-KP-OFFLINE';
+  var REPO_URL='https://github.com/'+OWNER+'/'+REPO, RELEASES=REPO_URL+'/releases';
+  var $=function(id){return document.getElementById(id)};
+  $('repoLink').href=REPO_URL; $('dl').href=RELEASES;
+  fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/releases/latest')
+    .then(function(r){ if(!r.ok) throw new Error('no release'); return r.json(); })
+    .then(function(rel){
+      var exe=(rel.assets||[]).filter(function(a){return /\.exe$/i.test(a.name)});
+      var setup=exe.filter(function(a){return /setup/i.test(a.name)})[0]||exe[0];
+      var port=exe.filter(function(a){return /portable/i.test(a.name)})[0];
+      if(!setup) throw new Error('no installer');
+      $('dl').href=setup.browser_download_url;
+      $('dlText').textContent='Download for Windows';
+      if(port && port!==setup){ $('dlPortable').href=port.browser_download_url; $('dlPortable').hidden=false; }
+      var mb=(setup.size/1048576).toFixed(0), d=new Date(rel.published_at);
+      $('meta').textContent='Version '+String(rel.tag_name).replace(/^v/,'')+' · '+mb+' MB · '+d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})+' · Windows 10 or 11, 64-bit';
+    })
+    .catch(function(){ $('dlText').textContent='Download (see latest release)'; });
+})();
+</script>
+</body>
+</html>
