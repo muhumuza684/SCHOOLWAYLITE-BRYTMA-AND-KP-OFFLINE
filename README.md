@@ -1,0 +1,32 @@
+# Schoolway Desktop
+
+Electron desktop version of the Schoolway Admin Portal.
+
+## Run it on your computer
+```
+npm install
+npm start
+```
+Data is saved automatically to your user-data folder (`%APPDATA%\Schoolway\schoolway-data.json` on Windows), with a `.bak` copy of the previous save.
+
+## Publish a downloadable version (GitHub Actions)
+1. Create a **public** GitHub repository and push this folder to it.
+2. In GitHub: *Settings -> Actions -> General -> Workflow permissions* -> choose **Read and write permissions**.
+3. Release:
+   ```
+   # change "version" in package.json first, e.g. 0.1.0
+   git tag v0.1.0
+   git push origin v0.1.0
+   ```
+   The tag must match the version in package.json. The workflow builds on a Windows runner and attaches these files to a GitHub Release:
+   - `Schoolway-Setup.exe`  (installer, auto-updates)
+   - `Schoolway-Portable.exe` (no install, e.g. for a flash drive)
+   - `latest.yml` + blockmap (used by the auto-updater, do not delete)
+4. Share this permanent link (always points at the newest version):
+   `https://github.com/muhumuza684/SCHOOLWAYLITE-BRYTMA-AND-KP-OFFLINE/releases/latest/download/Schoolway-Setup.exe`
+
+## Windows warning "Windows protected your PC"
+Unsigned installers trigger SmartScreen. Users click **More info -> Run anyway**. A code-signing certificate removes this (see docs/PLAN.md).
+
+## Contact
+muhumuzabright26@gmail.com, peterkirabira209@gmail.com
