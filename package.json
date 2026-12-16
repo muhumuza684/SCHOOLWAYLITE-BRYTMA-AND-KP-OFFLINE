@@ -1,7 +1,7 @@
 {
   "name": "schoolway-desktop",
   "productName": "Schoolway",
-  "version": "0.1.3",
+  "version": "0.1.0",
   "description": "Schoolway Admin Portal - school fees, marks, report cards and records.",
   "author": "Bright Ma and Peter K <muhumuzabright26@gmail.com>",
   "license": "UNLICENSED",
@@ -23,7 +23,7 @@
     "appId": "com.brytma.schoolway",
     "productName": "Schoolway",
     "directories": { "output": "release", "buildResources": "build" },
-    "files": ["main.js", "preload.js", "src/**/*", "build/icon.png", "package.json"],
+    "files": ["main.js", "store.js", "preload.js", "src/**/*", "build/icon.png", "package.json"],
     "publish": [{ "provider": "github", "owner": "muhumuza684", "repo": "SCHOOLWAYLITE-BRYTMA-AND-KP-OFFLINE" }],
     "win": {
       "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],

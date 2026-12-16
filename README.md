@@ -12,7 +12,7 @@ Electron desktop version of the Schoolway Admin Portal.
 npm install
 npm start
 ```
-Data is saved automatically to your user-data folder (`%APPDATA%\Schoolway\schoolway-data.json` on Windows), with a `.bak` copy of the previous save.
+Data is stored in a SQLite database (`%APPDATA%\Schoolway\schoolway.db` on Windows). Old data from the earlier JSON version is upgraded automatically on first start. Automatic backups go to `Documents\Schoolway Backups`.
 
 ## Publish a downloadable version (GitHub Actions)
 1. Create a **public** GitHub repository and push this folder to it.
