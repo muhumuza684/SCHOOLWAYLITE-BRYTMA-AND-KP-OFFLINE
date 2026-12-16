@@ -2,8 +2,8 @@ name: Build and release
 
 on:
   push:
-    tags: ['v*']          # git tag v0.1.0 && git push origin v0.1.0
-  workflow_dispatch:       # or run by hand from the Actions tab (builds only, does not publish)
+    tags: ['v*']          # git tag v0.1.3 && git push origin v0.1.3
+  workflow_dispatch:       # manual run from the Actions tab: builds only, does not publish
 
 permissions:
   contents: write          # lets the workflow create the GitHub Release
@@ -29,33 +29,47 @@ jobs:
             echo "Tag ${GITHUB_REF_NAME} does not match package.json ($PKG)"; exit 1
           fi
 
-      - name: Build installer and publish to GitHub Releases (tag push)
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: npx electron-builder --win --publish always
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build installer only (manual run)
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+      # electron-builder only BUILDS. It must not upload: its GitHub uploader can silently drop big files.
+      - name: Build installer
         run: npx electron-builder --win --publish never
 
-      # Always keep a copy on the run page too (Actions > the run > Artifacts). Needs a GitHub login to download.
-      - name: Save installer as a workflow artifact
+      - name: Show what was built
+        shell: bash
+        run: ls -la release
+
+      - name: Save a copy as a workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: Schoolway-Windows
           path: |
-            release/*.exe
+            release/Schoolway-Setup.exe
+            release/Schoolway-Setup.exe.blockmap
+            release/Schoolway-Portable.exe
             release/latest.yml
           if-no-files-found: error
           retention-days: 90
 
-      - name: Make sure the release is public and list its files
+      # We upload with the GitHub CLI so every failure is loud. Draft first, upload, then publish.
+      - name: Publish the GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false || true
-          echo "---- Files on release $GITHUB_REF_NAME ----"
-          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft,assets --jq '"draft: \(.isDraft)", (.assets[] | "\(.name)  \(.size) bytes")'
+          set -euo pipefail
+          TAG="$GITHUB_REF_NAME"; REPO="$GITHUB_REPOSITORY"
+          FILES=(release/Schoolway-Setup.exe release/Schoolway-Setup.exe.blockmap release/Schoolway-Portable.exe release/latest.yml)
+          for f in "${FILES[@]}"; do
+            [ -f "$f" ] || { echo "MISSING build output: $f"; exit 1; }
+          done
+          if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$REPO" --draft --title "Schoolway $TAG" \
+              --notes "Download **Schoolway-Setup.exe** and run it. Windows may say 'Windows protected your PC': click More info, then Run anyway."
+          fi
+          gh release upload "$TAG" "${FILES[@]}" --repo "$REPO" --clobber
+          gh release edit "$TAG" --repo "$REPO" --draft=false --latest
+          echo "---- Files on release $TAG ----"
+          gh release view "$TAG" --repo "$REPO" --json isDraft,assets \
+            --jq '"draft: \(.isDraft)", (.assets[] | "\(.name)  \(.size) bytes")'
+          # Fail loudly if the installer is not really there
+          gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name' | grep -qx "Schoolway-Setup.exe"
