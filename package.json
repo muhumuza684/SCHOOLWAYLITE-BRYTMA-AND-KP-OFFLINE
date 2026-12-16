@@ -24,7 +24,7 @@
     "productName": "Schoolway",
     "directories": { "output": "release", "buildResources": "build" },
     "files": ["main.js", "preload.js", "src/**/*", "build/icon.png", "package.json"],
-    "publish": [{ "provider": "github", "owner": "muhumuza684", "repo": "SCHOOLWAYLITE-BRYTMA-AND-KP-OFFLINE" }],
+    "publish": [{ "provider": "github", "owner": "muhumuza684", "repo": "SCHOOLWAYLITE-BRYTMA-AND-KP-OFFLINE", "releaseType": "release" }],
     "win": {
       "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
       "icon": "build/icon.ico"
