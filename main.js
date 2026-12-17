@@ -1,8 +1,10 @@
 'use strict';
 const { app, BrowserWindow, ipcMain, shell, Menu, dialog } = require('electron');
+app.setAppUserModelId('com.brytma.schoolway');   // same id as the installer: correct name and icon on the taskbar and in notifications
 const path = require('path');
 const fs = require('fs');
 const { Store, canon } = require('./store');
+const { hashPin, verifyPin } = require('./pinhash');
 
 /* =====================================================================
    WHERE THE DATA LIVES
@@ -137,6 +139,8 @@ ipcMain.handle('db:save', (_e, json) => {
   return true;
 });
 ipcMain.handle('app:version', () => app.getVersion());
+ipcMain.handle('pin:hash', (_e, pin) => hashPin(pin));
+ipcMain.handle('pin:verify', (_e, stored, pin) => verifyPin(stored, pin));
 
 /* ---------------- Window + menu ---------------- */
 let win = null;
@@ -184,6 +188,8 @@ function buildMenu() {
       { label: 'Restore from a backup...', click: restoreFromBackup },
       { label: 'Where is my data?', click: () => dialog.showMessageBox(win, { type: 'info', title: 'Where is my data?', message: 'Your data is safe and saved automatically.',
           detail: 'Database:\n' + dbPath() + '\n\nAutomatic backups:\n' + mainBackupDir() + '\n\nExtra backup:\n' + (readCfg().extraBackupDir || '(not set - use the menu to add a flash disk)') + '\n\nDeleting or reinstalling the Schoolway program does NOT delete your data.' }) },
+      { label: 'About Schoolway', click: () => dialog.showMessageBox(win, { type: 'info', title: 'About Schoolway', message: 'Schoolway  ' + app.getVersion(),
+          detail: 'School fees, marks, report cards and records.\nWorks offline and backs itself up.\n\nBuilt in Uganda by Bright Ma and Peter K\nmuhumuzabright26@gmail.com\npeterkirabira209@gmail.com' }) },
       { type: 'separator' }, { role: 'quit', label: 'Exit' },
     ] },
     { label: 'View', submenu: [{ role: 'reload' }, { role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { role: 'togglefullscreen' }] },

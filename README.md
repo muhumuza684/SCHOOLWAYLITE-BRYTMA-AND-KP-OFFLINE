@@ -36,3 +36,7 @@ Unsigned installers trigger SmartScreen. Users click **More info -> Run anyway**
 
 ## Contact
 muhumuzabright26@gmail.com, peterkirabira209@gmail.com
+
+## PIN security
+- A new PIN is shown on the Access PINs page (for printing slips) only until that person signs in for the first time. After that only a one-way hash is stored (scrypt), so backups and the database file never contain readable PINs.
+- 5 wrong tries lock an account for 5 minutes (10 or more: 30 minutes). A new PIN from the office clears the lock.

@@ -3,7 +3,7 @@
   "productName": "Schoolway",
   "version": "0.1.0",
   "description": "Schoolway Admin Portal - school fees, marks, report cards and records.",
-  "author": "Bright Ma and Peter K <muhumuzabright26@gmail.com>",
+  "author": { "name": "Bryt Ma & KP Tech", "email": "muhumuzabright26@gmail.com" },
   "license": "UNLICENSED",
   "private": true,
   "main": "main.js",
@@ -22,8 +22,9 @@
   "build": {
     "appId": "com.brytma.schoolway",
     "productName": "Schoolway",
+    "copyright": "Copyright (c) 2026 Bryt Ma & KP Tech",
     "directories": { "output": "release", "buildResources": "build" },
-    "files": ["main.js", "store.js", "preload.js", "src/**/*", "build/icon.png", "package.json"],
+    "files": ["main.js", "store.js", "pinhash.js", "preload.js", "src/**/*", "build/icon.png", "package.json"],
     "publish": [{ "provider": "github", "owner": "muhumuza684", "repo": "SCHOOLWAYLITE-BRYTMA-AND-KP-OFFLINE" }],
     "win": {
       "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
@@ -40,7 +41,11 @@
       "installerHeaderIcon": "build/icon.ico",
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Schoolway"
+      "shortcutName": "Schoolway",
+      "runAfterFinish": true,
+      "displayLanguageSelector": false,
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp"
     },
     "portable": { "artifactName": "Schoolway-Portable.${ext}" },
     "linux": { "target": ["AppImage"], "icon": "build/icon.png", "category": "Office", "artifactName": "Schoolway.${ext}" }
