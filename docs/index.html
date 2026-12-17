@@ -80,11 +80,11 @@ footer a{color:var(--ink)}
     <h1><span>Schoolway</span></h1>
     <p class="lead">School fees, marks, report cards and records in one desktop app. Works without internet and backs itself up.</p>
     <div class="cta">
-      <a class="btn main" id="dl" href="#">
+      <a class="btn main" id="dl" href="https://github.com/muhumuza684/SCHOOLWAYLITE-BRYTMA-AND-KP-OFFLINE/releases/latest/download/Schoolway-Setup.exe">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2zM5 19h14v2H5z"/></svg>
         <span id="dlText">Download for Windows</span>
       </a>
-      <a class="btn alt" id="dlPortable" href="#" hidden>Portable version</a>
+      <a class="btn alt" id="dlPortable" href="https://github.com/muhumuza684/SCHOOLWAYLITE-BRYTMA-AND-KP-OFFLINE/releases/latest/download/Schoolway-Portable.exe">Portable version</a>
     </div>
     <div class="meta" id="meta">Windows 10 or 11, 64-bit</div>
   </header>
@@ -130,25 +130,29 @@ footer a{color:var(--ink)}
 </div>
 
 <script>
+/* The Download buttons above already point to GitHub's permanent "latest" links, so they always give the
+   newest PUBLISHED version and never depend on this script. This script only fills in the version line,
+   and corrects the link if the installer file ever gets a different name. */
 (function(){
   var OWNER='muhumuza684', REPO='SCHOOLWAYLITE-BRYTMA-AND-KP-OFFLINE';
-  var REPO_URL='https://github.com/'+OWNER+'/'+REPO, RELEASES=REPO_URL+'/releases';
+  var REPO_URL='https://github.com/'+OWNER+'/'+REPO;
   var $=function(id){return document.getElementById(id)};
-  $('repoLink').href=REPO_URL; $('dl').href=RELEASES;
-  fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/releases/latest')
-    .then(function(r){ if(!r.ok) throw new Error('no release'); return r.json(); })
+  $('repoLink').href=REPO_URL;
+  fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/releases/latest',{cache:'no-cache'})
+    .then(function(r){ if(!r.ok) throw new Error('api'); return r.json(); })
     .then(function(rel){
       var exe=(rel.assets||[]).filter(function(a){return /\.exe$/i.test(a.name)});
       var setup=exe.filter(function(a){return /setup/i.test(a.name)})[0]||exe[0];
       var port=exe.filter(function(a){return /portable/i.test(a.name)})[0];
-      if(!setup) throw new Error('no installer');
-      $('dl').href=setup.browser_download_url;
-      $('dlText').textContent='Download for Windows';
-      if(port && port!==setup){ $('dlPortable').href=port.browser_download_url; $('dlPortable').hidden=false; }
-      var mb=(setup.size/1048576).toFixed(0), d=new Date(rel.published_at);
-      $('meta').textContent='Version '+String(rel.tag_name).replace(/^v/,'')+' · '+mb+' MB · '+d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})+' · Windows 10 or 11, 64-bit';
+      if(setup && setup.name!=='Schoolway-Setup.exe') $('dl').href=setup.browser_download_url;
+      if(port && port.name!=='Schoolway-Portable.exe') $('dlPortable').href=port.browser_download_url;
+      if(!port) $('dlPortable').hidden=true;
+      if(setup){
+        var mb=(setup.size/1e6).toFixed(0), d=new Date(rel.published_at);
+        $('meta').textContent='Version '+String(rel.tag_name).replace(/^v/,'')+' \u00b7 '+mb+' MB \u00b7 '+d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})+' \u00b7 Windows 10 or 11, 64-bit';
+      }
     })
-    .catch(function(){ $('dlText').textContent='Download (see latest release)'; });
+    .catch(function(){ /* offline or rate-limited: the buttons still work, only the version line is missing */ });
 })();
 </script>
 </body>
